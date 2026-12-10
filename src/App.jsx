@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from './supabaseClient'
 import WatSimulator from './WatSimulator'
 import SrtSimulator from './SrtSimulator'
+import PpdtSimulator from './PpdtSimulator'
 
 export default function App() {
   const [session, setSession] = useState(null)
@@ -9,6 +10,7 @@ export default function App() {
   const [password, setPassword] = useState('')
   const [authMessage, setAuthMessage] = useState('')
   const [activeTab, setActiveTab] = useState('piq')
+  
 
   // Digital PIQ state
   const [piq, setPiq] = useState({
@@ -144,7 +146,7 @@ export default function App() {
     )
   }
 
-// SCREEN 2: Logged-in Dashboard + Digital PIQ & WAT
+
   // SCREEN 2: Logged-in Dashboard (PIQ, WAT, SRT)
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-6">
@@ -194,6 +196,16 @@ export default function App() {
           >
             SRT Simulator
           </button>
+          <button
+         onClick={() => setActiveTab('ppdt')}
+         className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+           activeTab === 'ppdt'
+             ? 'bg-emerald-600 text-white'
+             : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+         }`}
+       >
+         PP&amp;DT / TAT
+       </button>
         </div>
 
         {/* Active Tab Content */}
@@ -280,6 +292,7 @@ export default function App() {
 
         {activeTab === 'wat' && <WatSimulator userId={session.user.id} />}
         {activeTab === 'srt' && <SrtSimulator userId={session.user.id} />}
+        {activeTab === 'ppdt' && <PpdtSimulator userId={session.user.id} />}
       </div>
     </div>
   )
