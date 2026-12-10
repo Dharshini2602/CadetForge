@@ -3,6 +3,7 @@ import { supabase } from './supabaseClient'
 import WatSimulator from './WatSimulator'
 import SrtSimulator from './SrtSimulator'
 import PpdtSimulator from './PpdtSimulator'
+import InterviewAndFitness from './InterviewAndFitness'
 
 export default function App() {
   const [session, setSession] = useState(null)
@@ -206,6 +207,16 @@ export default function App() {
        >
          PP&amp;DT / TAT
        </button>
+       <button
+         onClick={() => setActiveTab('interview')}
+         className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+           activeTab === 'interview'
+             ? 'bg-emerald-600 text-white'
+             : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+         }`}
+       >
+         Interview &amp; Fitness
+       </button>
         </div>
 
         {/* Active Tab Content */}
@@ -293,6 +304,7 @@ export default function App() {
         {activeTab === 'wat' && <WatSimulator userId={session.user.id} />}
         {activeTab === 'srt' && <SrtSimulator userId={session.user.id} />}
         {activeTab === 'ppdt' && <PpdtSimulator userId={session.user.id} />}
+        {activeTab === 'interview' && <InterviewAndFitness userId={session.user.id} piq={piq} />}
       </div>
     </div>
   )
