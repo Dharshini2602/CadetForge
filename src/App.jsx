@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from './supabaseClient'
 import WatSimulator from './WatSimulator'
+import SrtSimulator from './SrtSimulator'
 
 export default function App() {
   const [session, setSession] = useState(null)
@@ -144,6 +145,7 @@ export default function App() {
   }
 
 // SCREEN 2: Logged-in Dashboard + Digital PIQ & WAT
+  // SCREEN 2: Logged-in Dashboard (PIQ, WAT, SRT)
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-6">
       <div className="max-w-3xl mx-auto">
@@ -161,7 +163,7 @@ export default function App() {
         </header>
 
         {/* Navigation Tabs */}
-        <div className="flex gap-2 mb-6">
+        <div className="flex flex-wrap gap-2 mb-6">
           <button
             onClick={() => setActiveTab('piq')}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
@@ -182,9 +184,20 @@ export default function App() {
           >
             WAT Simulator
           </button>
+          <button
+            onClick={() => setActiveTab('srt')}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+              activeTab === 'srt'
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+            }`}
+          >
+            SRT Simulator
+          </button>
         </div>
 
-        {activeTab === 'piq' ? (
+        {/* Active Tab Content */}
+        {activeTab === 'piq' && (
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">
             <h2 className="text-lg font-semibold mb-1">Digital PIQ (Personal Information Questionnaire)</h2>
             <p className="text-xs text-slate-400 mb-6">
@@ -263,9 +276,10 @@ export default function App() {
               </div>
             </form>
           </div>
-        ) : (
-          <WatSimulator userId={session.user.id} />
         )}
+
+        {activeTab === 'wat' && <WatSimulator userId={session.user.id} />}
+        {activeTab === 'srt' && <SrtSimulator userId={session.user.id} />}
       </div>
     </div>
   )
