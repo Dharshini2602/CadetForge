@@ -11,14 +11,16 @@ export default function App() {
   const [password, setPassword] = useState('')
   const [authMessage, setAuthMessage] = useState('')
   const [activeTab, setActiveTab] = useState('piq')
-  const [pitchBlack, setPitchBlack] = useState(
-    () => localStorage.getItem('cf-theme') === 'black'
+
+  // false = Dark Theme (Toggle OFF), true = Light Theme (Toggle ON)
+  const [isLight, setIsLight] = useState(
+    () => localStorage.getItem('cf-theme') === 'light'
   )
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', pitchBlack ? 'black' : 'dark')
-    localStorage.setItem('cf-theme', pitchBlack ? 'black' : 'dark')
-  }, [pitchBlack])
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark')
+    localStorage.setItem('cf-theme', isLight ? 'light' : 'dark')
+  }, [isLight])
 
   // Digital PIQ state
   const [piq, setPiq] = useState({
@@ -167,18 +169,19 @@ export default function App() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setPitchBlack((prev) => !prev)}
+              onClick={() => setIsLight((prev) => !prev)}
               className="flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-md text-xs text-slate-300 hover:border-slate-700 transition"
+              title="Toggle between Dark Theme and Light Theme"
             >
-              <span>{pitchBlack ? 'Pitch Black' : 'Dark Theme'}</span>
+              <span>{isLight ? 'Light Theme' : 'Dark Theme'}</span>
               <span
                 className={`w-8 h-4 flex items-center rounded-full p-0.5 transition-colors ${
-                  pitchBlack ? 'bg-emerald-600' : 'bg-slate-700'
+                  isLight ? 'bg-emerald-600' : 'bg-slate-700'
                 }`}
               >
                 <span
-                  className={`bg-white w-3 h-3 rounded-full shadow transform transition-transform ${
-                    pitchBlack ? 'translate-x-4' : 'translate-x-0'
+                  className={`cf-toggle-knob w-3 h-3 rounded-full shadow transform transition-transform ${
+                    isLight ? 'translate-x-4' : 'translate-x-0'
                   }`}
                 />
               </span>
