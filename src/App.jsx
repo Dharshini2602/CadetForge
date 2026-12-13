@@ -11,7 +11,14 @@ export default function App() {
   const [password, setPassword] = useState('')
   const [authMessage, setAuthMessage] = useState('')
   const [activeTab, setActiveTab] = useState('piq')
-  
+  const [pitchBlack, setPitchBlack] = useState(
+    () => localStorage.getItem('cf-theme') === 'black'
+  )
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', pitchBlack ? 'black' : 'dark')
+    localStorage.setItem('cf-theme', pitchBlack ? 'black' : 'dark')
+  }, [pitchBlack])
 
   // Digital PIQ state
   const [piq, setPiq] = useState({
@@ -102,7 +109,7 @@ export default function App() {
       <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-xl p-8 shadow-xl">
           <h1 className="text-2xl font-bold tracking-wide text-emerald-400">CADETFORGE</h1>
-          <p className="text-sm text-slate-400 mt-1 mb-6">Indian Army SSB Preparation & Readiness Suite</p>
+          <p className="text-sm text-slate-400 mt-1 mb-6">Indian Army SSB Preparation &amp; Readiness Suite</p>
 
           <form className="space-y-4">
             <div>
@@ -147,22 +154,43 @@ export default function App() {
     )
   }
 
-
-  // SCREEN 2: Logged-in Dashboard (PIQ, WAT, SRT)
+  // SCREEN 2: Logged-in Dashboard
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-6">
       <div className="max-w-3xl mx-auto">
-        <header className="flex items-center justify-between border-b border-slate-800 pb-4 mb-8">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-8">
           <div>
             <h1 className="text-xl font-bold tracking-wide text-emerald-400">CADETFORGE</h1>
             <p className="text-xs text-slate-400">Logged in as {session.user.email}</p>
           </div>
-          <button
-            onClick={handleLogout}
-            className="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-md text-slate-300"
-          >
-            Sign Out
-          </button>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setPitchBlack((prev) => !prev)}
+              className="flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-md text-xs text-slate-300 hover:border-slate-700 transition"
+            >
+              <span>{pitchBlack ? 'Pitch Black' : 'Dark Theme'}</span>
+              <span
+                className={`w-8 h-4 flex items-center rounded-full p-0.5 transition-colors ${
+                  pitchBlack ? 'bg-emerald-600' : 'bg-slate-700'
+                }`}
+              >
+                <span
+                  className={`bg-white w-3 h-3 rounded-full shadow transform transition-transform ${
+                    pitchBlack ? 'translate-x-4' : 'translate-x-0'
+                  }`}
+                />
+              </span>
+            </button>
+
+            <button
+              onClick={handleLogout}
+              className="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-md text-slate-300"
+            >
+              Sign Out
+            </button>
+          </div>
         </header>
 
         {/* Navigation Tabs */}
@@ -198,25 +226,25 @@ export default function App() {
             SRT Simulator
           </button>
           <button
-         onClick={() => setActiveTab('ppdt')}
-         className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
-           activeTab === 'ppdt'
-             ? 'bg-emerald-600 text-white'
-             : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
-         }`}
-       >
-         PP&amp;DT / TAT
-       </button>
-       <button
-         onClick={() => setActiveTab('interview')}
-         className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
-           activeTab === 'interview'
-             ? 'bg-emerald-600 text-white'
-             : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
-         }`}
-       >
-         Interview &amp; Fitness
-       </button>
+            onClick={() => setActiveTab('ppdt')}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+              activeTab === 'ppdt'
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+            }`}
+          >
+            PP&amp;DT / TAT
+          </button>
+          <button
+            onClick={() => setActiveTab('interview')}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+              activeTab === 'interview'
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+            }`}
+          >
+            Interview &amp; Fitness
+          </button>
         </div>
 
         {/* Active Tab Content */}
@@ -256,7 +284,7 @@ export default function App() {
               </div>
 
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Education & Stream</label>
+                <label className="block text-xs text-slate-400 mb-1">Education &amp; Stream</label>
                 <input
                   type="text"
                   placeholder="e.g., B.E. Computer Science, 2nd Year"
@@ -267,7 +295,7 @@ export default function App() {
               </div>
 
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Hobbies & Interests</label>
+                <label className="block text-xs text-slate-400 mb-1">Hobbies &amp; Interests</label>
                 <input
                   type="text"
                   placeholder="e.g., Running, Coding, Defence Affairs"

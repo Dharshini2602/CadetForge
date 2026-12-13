@@ -1,1 +1,49 @@
 @import "tailwindcss";
+
+/* =========================================================
+   MODIFIABLE THEME PALETTE — Edit any hex color below
+   ========================================================= */
+:root {
+  /* Toggle OFF: Tactical Dark Theme */
+  --bg-base: #020617;        /* Page background */
+  --bg-surface: #0f172a;     /* Cards & panels */
+  --bg-elevated: #1e293b;    /* Hover states & secondary buttons */
+  --border-subtle: #1e293b;  /* Card borders */
+  --border-input: #334155;   /* Input borders */
+  --text-primary: #f8fafc;   /* Main text */
+  --text-muted: #94a3b8;     /* Labels & subtitles */
+  --accent-main: #10b981;    /* Primary accent (Emerald) */
+  --accent-hover: #059669;   /* Button hover accent */
+}
+
+[data-theme="black"] {
+  /* Toggle ON: Pure Pitch Black Theme */
+  --bg-base: #000000;        /* True AMOLED black background */
+  --bg-surface: #0a0a0a;     /* Near-black cards */
+  --bg-elevated: #171717;    /* Hover states & secondary buttons */
+  --border-subtle: #262626;  /* Subtle dark borders */
+  --border-input: #404040;   /* Input borders */
+  --text-primary: #ffffff;   /* Crisp white text */
+  --text-muted: #a3a3a3;     /* Neutral gray labels */
+  --accent-main: #10b981;    /* Primary accent */
+  --accent-hover: #059669;   /* Button hover accent */
+}
+
+/* =========================================================
+   GLOBAL THEME MAPPING (Applies across all 5 modules)
+   ========================================================= */
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bg-slate-950 { background-color: var(--bg-base); }
+.bg-slate-900 { background-color: var(--bg-surface); }
+.bg-slate-800 { background-color: var(--bg-elevated); }
+.border-slate-800 { border-color: var(--border-subtle); }
+.border-slate-700 { border-color: var(--border-input); }
+.text-slate-400 { color: var(--text-muted); }
+.text-emerald-400 { color: var(--accent-main); }
+.bg-emerald-600 { background-color: var(--accent-main); }
+.hover\:bg-emerald-500:hover { background-color: var(--accent-hover); }
