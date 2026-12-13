@@ -1,45 +1,49 @@
 @import "tailwindcss";
 
 /* =========================================================
-   MODIFIABLE THEME PALETTE — Edit any hex color below
+   ARMY OLIVE GREEN THEME PALETTE (Editable Hex Variables)
    ========================================================= */
 :root {
-  /* Toggle OFF (Default): Dark Theme */
-  --bg-base: #020617;        /* Page & input background */
-  --bg-surface: #0f172a;     /* Cards & inactive tabs */
-  --bg-elevated: #1e293b;    /* Secondary buttons & hovers */
-  --border-subtle: #1e293b;  /* Card dividers */
-  --border-input: #334155;   /* Input borders */
-  --text-primary: #f8fafc;   /* Headings & main text */
-  --text-secondary: #cbd5e1; /* Body & list text */
-  --text-muted: #94a3b8;     /* Labels & subtitles */
-  --accent-main: #10b981;    /* Primary buttons & active tabs */
-  --accent-hover: #059669;   /* Button hover */
-  --accent-text: #34d399;    /* Highlighted text */
+  /* Toggle OFF (Default): Tactical Olive Dark Theme */
+  --bg-base: #0d120d;          /* Deep olive-charcoal background */
+  --bg-surface: #151d14;       /* Frosted olive card surface */
+  --bg-elevated: #202b1e;      /* Elevated card / hover state */
+  --border-subtle: #2a3827;    /* Subtle olive border */
+  --border-input: #3b4d37;     /* Input field border */
+  --text-primary: #f3f6ee;     /* Crisp off-white headings */
+  --text-secondary: #cfd7c4;   /* Sage-ivory body text */
+  --text-muted: #8f9e82;       /* Muted olive-gray labels */
+  --accent-main: #586f40;      /* Army Olive Green primary */
+  --accent-hover: #475b33;     /* Darker olive hover */
+  --accent-text: #a5c284;      /* Sage-olive highlight text */
+  --pill-bg: #dce5ce;          /* Warm sage-cream pill CTA */
+  --pill-text: #121811;        /* Deep olive text on pill */
 }
 
 [data-theme="light"] {
-  /* Toggle ON: Light Theme */
-  --bg-base: #f1f5f9;        /* Soft slate page background */
-  --bg-surface: #ffffff;     /* Crisp white cards */
-  --bg-elevated: #e2e8f0;    /* Secondary buttons & hovers */
-  --border-subtle: #cbd5e1;  /* Card borders */
-  --border-input: #94a3b8;   /* Input borders */
-  --text-primary: #0f172a;   /* Dark slate headings & main text */
-  --text-secondary: #1e293b; /* Body & list text */
-  --text-muted: #475569;     /* Labels & subtitles */
-  --accent-main: #059669;    /* Primary buttons & active tabs */
-  --accent-hover: #047857;   /* Button hover */
-  --accent-text: #047857;    /* High-contrast emerald text */
+  /* Toggle ON: Light Olive & Khaki Theme */
+  --bg-base: #eef2e8;          /* Soft sage-alabaster page */
+  --bg-surface: #ffffff;       /* Crisp white cards */
+  --bg-elevated: #e1e8d6;      /* Soft olive-tinted hover */
+  --border-subtle: #c8d3b9;    /* Clean olive border */
+  --border-input: #95a484;     /* Input border */
+  --text-primary: #151d13;     /* Deep olive ink */
+  --text-secondary: #2b3728;   /* Secondary olive text */
+  --text-muted: #55644e;       /* Muted olive labels */
+  --accent-main: #4a6035;      /* Rich Army Olive Green */
+  --accent-hover: #3a4c29;     /* Deep olive hover */
+  --accent-text: #3d522a;      /* High-contrast olive text */
+  --pill-bg: #3d522a;          /* Olive pill CTA */
+  --pill-text: #ffffff;        /* Crisp white text on pill */
 }
 
 /* =========================================================
-   GLOBAL THEME MAPPING (Applies across all 5 modules)
+   GLOBAL MAPPING ACROSS ALL MODULES
    ========================================================= */
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .bg-slate-950 { background-color: var(--bg-base); }
@@ -63,11 +67,16 @@ body {
 .bg-emerald-600 { background-color: var(--accent-main); }
 .hover\:bg-emerald-500:hover { background-color: var(--accent-hover); }
 
-/* Keep white text on primary emerald buttons and toggle knob in both themes */
 .bg-emerald-600.text-white,
 .bg-emerald-600 .text-white {
   color: #ffffff;
 }
+
+.cf-pill-btn {
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+}
+
 .cf-toggle-knob {
   background-color: #ffffff;
 }
